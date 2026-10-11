@@ -2,18 +2,19 @@
     "pack": {
         "min_format": 121,
         "max_format": 125,
-        "description": "§bBatch Spawners Manage§6 by Dahesor"
+        "description": "§bBatch Spawners Manage§6 by Dahesor",
+        "pack_format": 121
     },
   "overlays": {
     "entries": [
       {
         "directory": "version_warning",
+        "min_format": 0,
+        "max_format": 108,
         "formats": {
           "min_inclusive": 0,
-          "max_inclusive": 95
-        },
-        "min_format": 0,
-        "max_format": 95
+          "max_inclusive": 108
+        }
       }
     ]
   }
