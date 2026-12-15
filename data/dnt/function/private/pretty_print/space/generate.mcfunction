@@ -1,3 +1,9 @@
+#> dnt:private/pretty_print/space/generate
+# @private within %parent/%parent
+
+#>@private score indent_count
+#>@private score indent_space
+
 scoreboard players operation indent_count calc.dnt = depth calc.dnt
 scoreboard players operation indent_count calc.dnt *= indent_space calc.dnt
 

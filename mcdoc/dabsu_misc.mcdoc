@@ -1,5 +1,5 @@
 use::java::util::text::Text
-use::mcdoc::dabsu::QueueTaskType
+use::dabsu::QueueTaskType
 use::java::world::entity::mob::Attribute
 use::java::world::entity::mob::EntityEquipment
 use ::java::data::trial_spawner::TrialSpawnerConfig
@@ -53,6 +53,7 @@ struct Misc{
     run?: any,
     xz?: any,
     temp2?: any,
+    temp4?: any,
     type?: struct{this?:int,list?:[int],parse?:[int]},
     in?: #[id="dimension"] string,
     temp?: any,
@@ -71,7 +72,7 @@ struct Misc{
         amt_f?: int,
         hp?: (int|string),
     },
-    id?: #[id="entity_type"] string,
+    id?: (#[id="entity_type"] string | string),
     translate?: #[translation_key] string,
     shape?: struct TransformationShapes{
         this?: Transformation,

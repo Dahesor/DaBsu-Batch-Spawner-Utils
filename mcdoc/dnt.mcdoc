@@ -1,6 +1,45 @@
 use::java::util::text::Text
 
+struct Asnbt{
+    source?: any,
+    tokens?: [Text],
+    token?: Text,
+    previous?: Text,
+    parts?: [string],
+    path?: [string],
+    segments?: [string],
+    stack?: [any],
+    frame?: any,
+    failed?: boolean,
+    key_remaining?: string,
+    char?: string,
+    array?: any,
+    element?: string,
+    macro?: struct{
+        key?: string,
+        path?: string,
+        index?: int,
+    },
+}
+
+struct Pcat{
+    seg?: [Segment],
+    raw?: [string],
+    concat?: struct{
+        [any]: string,
+    },
+    remainder?: [string],
+    count?: int,
+}
+
+struct Segment{
+    value?: string,
+    is_single?: true,
+}
+
 dispatch minecraft:storage["dnt:ram"] to struct{
+    asnbt?: Asnbt,
+    asnbt_test?: any,
     in?: any,
     out?: string,
     char?: string @ 1,
@@ -9,23 +48,13 @@ dispatch minecraft:storage["dnt:ram"] to struct{
     indent?: string,
     text?: Text,
     pt?: [Text],
-    brackets?: [Brackets],
+    brackets?: [enum(string){square = "[",curly = "{",quote = "\"",single = "'"}],
     result?: [string],
     provided?: string,
     concat?: struct{
-        s1?: string,
-        s2?: string,
-        s3?: string,
-        s4?: string,
-        c1?: string,
-        c2?: string,
-        c3?: string,
-        c4?: string,
-        b1?: string,
-        b2?: string,
-        b3?: string,
-        b4?: string,
         escape?: string,
+        in?: [string],
+        count?: int,
     },
     temp?: any,
     holder?: any,
@@ -37,11 +66,8 @@ dispatch minecraft:storage["dnt:ram"] to struct{
     },
     args?: any,
     d_e?: string,
-}
-
-type Brackets = enum(string){
-    square = "[",
-    curly = "{",
-    quote = "\"",
-    single = "'"
+    pcat?: Pcat,
+    "string"?: string,
+    pcat_groups?: [string],
+    backup?: any,
 }

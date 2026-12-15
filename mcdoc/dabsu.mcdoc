@@ -8,12 +8,13 @@ use::java::world::entity::EntityBase
 use::java::world::entity::mob::MobBase
 use::java::world::entity::mob::EntityEquipment
 use::java::world::block::spawner::Spawner
+use::java::world::block::spawner::SpawnerEntry
 use::java::world::block::spawner::SpawnPotential
-use::mcdoc::dabsu_lang::lang
-use::mcdoc::dabsu_lang::lines
-use::mcdoc::dabsu_dialog::DialogMix
-use::mcdoc::dabsu_misc::Misc
-use::mcdoc::dabsu_misc::RunCustom
+use::dabsu_lang::lang
+use::dabsu_lang::lines
+use::dabsu_dialog::DialogMix
+use::dabsu_misc::Misc
+use::dabsu_misc::RunCustom
 
 dispatch mcdoc:custom_data["spawner"] to Spawner
 dispatch mcdoc:custom_data["normal"] to Spawner
@@ -46,7 +47,7 @@ dispatch mcdoc:custom_data["dabsu"] to struct DabsuData {
 
 struct form{
     form?:form,
-    ...Spawner,
+    ...SpawnerForm,
     weight?: int @ 0..,
     data?: struct SpawnEntry{
         entity: AnyEntity,
@@ -69,9 +70,32 @@ struct form{
         [#[id="attribute"] string]?: (string|double)
     },
     item?: SlottedItem<byte @ -106..200>,
+    use_light?: int,
 }
 
-
+struct SpawnerForm {
+	SpawnPotentials?: [SpawnPotential],
+	/// Data for the next mob to spawn.
+	/// Overwritten by `SpawnPotentials`.
+	SpawnData?: (
+		#[until="1.18"] AnyEntity |
+		#[since="1.18"] SpawnerEntry |
+	),
+	/// Number of entities that will be placed.
+	SpawnCount?: (string|short),
+	/// Range that the spawned entities will be placed.
+	SpawnRange?: (string|short),
+	/// Ticks until the next spawn.
+	Delay?: (string|short),
+	/// Minimum random delay for the next spawn.
+	MinSpawnDelay?: (string|short),
+	/// Maximum random delay for the next spawn.
+	MaxSpawnDelay?: (string|short),
+	/// Maximum number of entities nearby.
+	MaxNearbyEntities?: (string|short),
+	/// Radius in blocks that a player has to be within to spawn entities.
+	RequiredPlayerRange?: (string|short),
+}
 
 
 dispatch minecraft:storage["dabsu:save"] to struct {
@@ -134,7 +158,11 @@ dispatch minecraft:storage["dabsu:run"] to struct {
     },
     form?: form,
     text_stack?: [(Text|[Text])],
-    stack?: [any]
+    stack?: [any],
+    defines?: struct{
+        loot_tables: [#[id=(registry=loot_table, definition = true)] string],
+        entity_types: [#[id=(registry=entity_type, definition = true)] string],
+    },
 }
 
 struct QueueTask{
